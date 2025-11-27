@@ -9,9 +9,8 @@
       margin: 0;
       background-color: #a3a8a8;
       display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
+      flex-direction: column;
+      min-height: 100vh;
       position: relative;
     }
     #score {
@@ -25,17 +24,27 @@
       z-index: 10;
     }
     #gameContainer {
-      width: 100%;
-      height: 100%;
+      flex: 1;
       display: flex;
       justify-content: center;
       align-items: center;
     }
     canvas {
-      border: 3px solid #fff;
+      border: 3px solid #f70c2c;
       touch-action: none; /* Prevent default touch actions */
       max-width: 90%;
       height: auto;
+    }
+    footer {
+      text-align: center;
+      padding: 10px 0;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: #050003;
+      background-color: rgba(0, 0, 0, 0.3);
+      position: fixed;
+      bottom: 0;
+      width: 100%;
     }
   </style>
 </head>
@@ -44,22 +53,23 @@
   <div id="gameContainer">
     <canvas id="gameCanvas"></canvas>
   </div>
+  <footer>
+    &copy; 2025 By Magarsa Shibiru.
+  </footer>
 
   <script>
+    // Your existing JavaScript code remains unchanged
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
     const scoreElement = document.getElementById('score');
 
-    // Responsive sizing
     function resizeCanvas() {
       const container = document.getElementById('gameContainer');
       const containerWidth = container.clientWidth;
       const containerHeight = container.clientHeight;
-      // Set canvas size based on container, with some margin
       const size = Math.min(containerWidth, containerHeight) * 0.9;
       canvas.width = size;
       canvas.height = size;
-      // Recalculate grid based on new size
       setupGame();
     }
 
@@ -70,7 +80,7 @@
     let snake, direction, food, score, gameInterval;
 
     function setupGame() {
-      scale = Math.floor(canvas.width / 20); // Keep size manageable
+      scale = Math.floor(canvas.width / 20);
       rows = Math.floor(canvas.height / scale);
       cols = Math.floor(canvas.width / scale);
       startGame();
@@ -95,7 +105,6 @@
         x: Math.floor(Math.random() * cols),
         y: Math.floor(Math.random() * rows)
       };
-      // Ensure food not on snake
       while (snake.some(segment => segment.x === food.x && segment.y === food.y)) {
         food.x = Math.floor(Math.random() * cols);
         food.y = Math.floor(Math.random() * rows);
@@ -118,14 +127,13 @@
     function update() {
       if (direction.x === 0 && direction.y === 0) {
         draw();
-        return; // Wait for initial direction
+        return;
       }
 
       const head = {...snake[0]};
       head.x += direction.x;
       head.y += direction.y;
 
-      // Collisions
       if (head.x < 0 || head.x >= cols || head.y < 0 || head.y >= rows || snake.some(segment => segment.x === head.x && segment.y === head.y)) {
         gameOver();
         return;
@@ -149,7 +157,6 @@
       startGame();
     }
 
-    // Controls
     document.addEventListener('keydown', e => {
       switch(e.key) {
         case 'ArrowUp':
@@ -167,7 +174,6 @@
       }
     });
 
-    // Touch controls
     let startX, startY;
     canvas.addEventListener('touchstart', e => {
       const touch = e.touches[0];
@@ -195,7 +201,6 @@
       }
     });
 
-    // Initialize
     resizeCanvas();
   </script>
 </body>
